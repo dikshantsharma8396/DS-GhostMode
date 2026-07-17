@@ -24,7 +24,7 @@ def test_single_proxy(proxy):
         "https": f"http://{proxy}"
     }
     try:
-        # httpbin.org ek secure endpoint hai network test karne ke liye
+        
         res = requests.get("http://ip-api.com/json/", proxies=proxies_dict, timeout=5)
         if res.status_code == 200 and res.json().get("status") == "success":
             return proxy

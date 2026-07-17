@@ -114,15 +114,15 @@ class VPNRotatorApp(ctk.CTk):
         # Label ko update karna
         self.ip_display.configure(text=f" Current IP: {new_ip} (Masked)", text_color="#00FFCC")
         # Console mein live log print karna
-        self.log(f"[*] Injection Successful! Traffic routed through -> {new_ip}")
+        self.log(f"[*] IP Changed Successfully! Traffic routed through -> {new_ip}")
 
     def stop_process(self):
-        self.log("\n[!] Kill signal sent! Flushing network rules...")
+        self.log("\n[!] STOP signal received! Flushing network rules...")
         self.stop_event.set() # Yeh background rotator loop ko tod dega
         
         # Fallback flush just in case
         rotator_engine.disable_system_proxy()
-        self.log("[+] Matrix flushed. Original IP restored.")
+        self.log("[+] VPN & IP Changer STOPPED! Original IP restored.")
         self.reset_ui()
 
     def reset_ui(self):
